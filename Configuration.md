@@ -2,6 +2,8 @@ A configuration file is necessary to run `gramps-webapi`. Its path can either be
 
 The following settings can be specified in a configuration file
 
+**This page is work in progress.**
+
 
 ## Required settings
 
