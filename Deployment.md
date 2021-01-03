@@ -22,7 +22,7 @@ This will generate three named volumes to make sure that the user database, sear
 version: "3.7"
 
 services:
-  gramps_webapi
+  gramps_webapi:
     image: dmstraub/gramps-webapi:latest
     restart: always
     ports:
