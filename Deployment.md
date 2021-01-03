@@ -22,9 +22,9 @@ This will generate three named volumes to make sure that the user database, sear
 The configuration file should contain at least the following lines:
 
 ```python
-TREE="..."  # name of your family tree
-SECRET_KEY="..." # your secret key
-# do not change the following lines as the refer to paths within the container
+TREE="..."  # set the name of your family tree
+SECRET_KEY="..." # set your secret key
+# do not change the following lines as they refer to paths within the container
 USER_DB_URI="sqlite:////app/users/users.sqlite"
 MEDIA_BASE_DIR="/app/media"
 SEARCH_INDEX_DIR="/app/indexdir"
@@ -32,5 +32,14 @@ STATIC_PATH="/app/static"
 ```
 
 For other configuration options, see [Configuration](Configuration).
+
+Note that the above will make the API available on port 80 of the host machine **without SSL/TLS protection**. Do not expose this directly to the internet, it is completely insecure!
+
+## Securing access with SSL/TLS
+
+The web API **must** be served to the public internet over HTTPS. There are several options, e.g.
+
+- Using docker hosting that includes SSL/TLS automatically
+- Using an Nginx Reverse Proxy with a Let's Encrypt certificate
 
 **To be continued.**
