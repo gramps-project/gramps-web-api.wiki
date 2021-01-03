@@ -34,6 +34,11 @@ services:
       - /path/to/config.cfg:/app/config/config.cfg
       - /path/to/grampsdb:/root/.gramps/grampsdb
       - /path/to/gramps_media:/app/media 
+
+volumes:
+  gramps_users:
+  gramps_index:
+  gramps_thumb_cache:
 ```
 
 
