@@ -25,6 +25,7 @@ Key | Description
 `EMAIL_HOST_PASSWORD` | SMTP server password
 `EMAIL_USE_TLS` | Boolean, whether to use TLS for sending e-mails. Defaults to false
 `DEFAULT_FROM_EMAIL` | "From" address for automated e-mails
+`THUMBNAIL_CACHE_CONFIG` | Dictionary with settings for the thumbnail cache. See [Flask-Caching](https://flask-caching.readthedocs.io/en/latest/) for possible settings.
 
 
 ## Settings only during development
