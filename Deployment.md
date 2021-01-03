@@ -6,12 +6,12 @@ A continuously updated image with all the necessary ingredients is provided on [
 
 ```
 docker run -d --name=gramps-webapi --restart=always \
-  -v /path/to/config.cfg:/app/config/config.cfg \
-  -v /path/to/grampsdb:/root/.gramps/grampsdb \
-  -v /path/to/gramps_media:/app/media \
   -v gramps_users:/app/users \
   -v gramps_index:/app/indexdir \
   -v gramps_thumb_cache:/app/thumbnail_cache \
+  -v /path/to/config.cfg:/app/config/config.cfg \
+  -v /path/to/grampsdb:/root/.gramps/grampsdb \
+  -v /path/to/gramps_media:/app/media \
   -p 80:5000 \
   dmstraub/gramps-webapi:latest
 ```
