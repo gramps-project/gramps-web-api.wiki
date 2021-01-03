@@ -33,7 +33,7 @@ STATIC_PATH="/app/static"
 
 For other configuration options, see [Configuration](Configuration).
 
-Note that the above will make the API available on port 80 of the host machine **without SSL/TLS protection**. Do not expose this directly to the internet, it is completely insecure!
+Note that the above will make the API available on port 80 of the host machine **without SSL/TLS protection**. You can use this for local testing, but do not expose this directly to the internet, it is completely insecure!
 
 ## Securing access with SSL/TLS
 
