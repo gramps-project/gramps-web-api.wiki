@@ -18,4 +18,19 @@ docker run -d --name=gramps-webapi --restart=always \
 
 This will generate three named volumes to make sure that the user database, search index, and thumbnail cache will persist, and will mount the configuration file, Gramps database directory, and the directory holding your media files into the container (the paths on the left-hand side of the colon `:` refer to your host machine, the ones on the right hand side to the container and should not be changed).
 
+
+The configuration file should contain at least the following lines:
+
+```python
+TREE="..."  # name of your family tree
+SECRET_KEY="..." # your secret key
+# do not change the following lines as the refer to paths within the container
+USER_DB_URI="sqlite:////app/users/users.sqlite"
+MEDIA_BASE_DIR="/app/media"
+SEARCH_INDEX_DIR="/app/indexdir"
+STATIC_PATH="/app/static"
+```
+
+For other configuration options, see [Configuration](Configuration).
+
 **To be continued.**
