@@ -65,7 +65,7 @@ The web API **must** be served to the public internet over HTTPS. There are seve
 - Using docker hosting that includes SSL/TLS automatically
 - Using an Nginx Reverse Proxy with a Let's Encrypt certificate
 
-A particularly convenient option is to use a dockerized Nginx reverse proxy with automated Let's Encrypt certificate generation. This is achieved withe the following `docker-compose.yml`:
+A particularly convenient option is to use a dockerized Nginx reverse proxy with automated Let's Encrypt certificate generation. This is achieved with the following `docker-compose.yml`:
 
 ```yaml
 version: "3.7"
