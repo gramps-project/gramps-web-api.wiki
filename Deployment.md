@@ -65,4 +65,72 @@ The web API **must** be served to the public internet over HTTPS. There are seve
 - Using docker hosting that includes SSL/TLS automatically
 - Using an Nginx Reverse Proxy with a Let's Encrypt certificate
 
-**To be continued.**
+A particularly convenient option is to use a dockerized Nginx reverse proxy with automated Let's Encrypt certificate generation. This is achieved withe the following `docker-compose.yml`:
+
+```yaml
+version: "3.7"
+
+services:
+  gramps_webapi:
+    image: dmstraub/gramps-webapi:latest
+    restart: always
+    environment:
+      - VIRTUAL_PORT=5000
+      - VIRTUAL_HOST=...  # e.g. gramps.mydomain.com
+      - LETSENCRYPT_HOST=...   # e.g. gramps.mydomain.com
+      - LETSENCRYPT_EMAIL=...  # your email
+    volumes:
+      - gramps_users:/app/users
+      - gramps_index:/app/indexdir
+      - gramps_thumb_cache:/app/thumbnail_cache
+      - /path/to/config.cfg:/app/config/config.cfg  # set the path before ':'
+      - /path/to/grampsdb:/root/.gramps/grampsdb  # set the path before ':'
+      - /path/to/gramps_media:/app/media   # set the path before ':'
+    networks:
+      - proxy-tier
+      - default
+
+  proxy:
+    image: jwilder/nginx-proxy
+    restart: always
+    ports:
+      - 80:80
+      - 443:443
+    environment:
+      - ENABLE_IPV6=true
+    labels:
+      com.github.jrcs.letsencrypt_nginx_proxy_companion.nginx_proxy: "true"
+    volumes:
+      - certs:/etc/nginx/certs:ro
+      - vhost.d:/etc/nginx/vhost.d
+      - html:/usr/share/nginx/html
+      - /var/run/docker.sock:/tmp/docker.sock:ro
+    networks:
+      - proxy-tier
+
+  letsencrypt-companion:
+    image: jrcs/letsencrypt-nginx-proxy-companion
+    restart: always
+    volumes:
+      - certs:/etc/nginx/certs
+      - vhost.d:/etc/nginx/vhost.d
+      - html:/usr/share/nginx/html
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - proxy-tier
+    depends_on:
+      - proxy
+
+volumes:
+  certs:
+  vhost.d:
+  html:
+  gramps_users:
+  gramps_index:
+  gramps_thumb_cache:
+
+networks:
+  proxy-tier:
+```
+
+Please see the [Let's Encrypt Companion](https://hub.docker.com/r/jrcs/letsencrypt-nginx-proxy-companion/) docs for how to set up your domain.
