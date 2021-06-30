@@ -1,4 +1,4 @@
-### Prerequisites
+### Python version
 
 The web API only works with Python 3.6 or newer.
 
